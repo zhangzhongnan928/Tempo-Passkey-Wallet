@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Account, WebAuthnP256 } from "@/lib/tempo";
 import {
   storeCredential,
@@ -109,7 +109,12 @@ export default function PasskeyAuth({ onAuthenticated }: Props) {
 }
 
 function StoredCredentialsList() {
-  const credentials = getStoredCredentials();
+  const [credentials, setCredentials] = useState<StoredCredential[]>([]);
+
+  useEffect(() => {
+    setCredentials(getStoredCredentials());
+  }, []);
+
   if (credentials.length === 0) return null;
 
   return (
